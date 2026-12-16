@@ -1,0 +1,398 @@
+/* ========================================
+   CREATIP - Secciones Específicas
+   ======================================== */
+
+/* ---------- SERVICIOS ---------- */
+.services {
+  background: var(--color-bg-light);
+}
+
+.services__grid {
+  display: grid;
+  gap: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .services__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Service cards ya están en components.css */
+
+/* ---------- PORTAFOLIO ---------- */
+.portfolio {
+  background: var(--color-white);
+}
+
+.portfolio__grid {
+  display: grid;
+  gap: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .portfolio__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .portfolio__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Estados de filtrado */
+.portfolio-card.hidden {
+  display: none;
+}
+
+.portfolio-card.visible {
+  display: block;
+  animation: fadeInScale var(--transition-spring) ease-out;
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ---------- PROCESO ---------- */
+.process {
+  background: var(--color-bg-light);
+}
+
+.process-steps {
+  display: grid;
+  gap: var(--space-8);
+  position: relative;
+}
+
+@media (min-width: 768px) {
+  .process-steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .process-steps {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Línea conectora solo en desktop */
+@media (min-width: 1024px) {
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 36px;
+    left: 12.5%;
+    right: 12.5%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--color-gray-200), var(--color-accent), var(--color-gray-200));
+    z-index: 0;
+  }
+}
+
+/* ---------- CONTACTO ---------- */
+.contact {
+  background: var(--color-white);
+}
+
+.contact__grid {
+  display: grid;
+  gap: var(--space-12);
+}
+
+@media (min-width: 1024px) {
+  .contact__grid {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.contact__info {
+  padding: var(--space-8);
+  background: var(--color-bg-light);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-gray-200);
+}
+
+.contact__title {
+  font-size: var(--text-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary-dark);
+  margin-bottom: var(--space-3);
+}
+
+.contact__desc {
+  font-size: var(--text-base);
+  color: var(--color-gray-100);
+  line-height: var(--leading-relaxed);
+  margin-bottom: var(--space-8);
+}
+
+.contact__methods {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.contact__method {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-gray-200);
+  transition: all var(--transition-base);
+}
+
+.contact__method:hover {
+  border-color: var(--color-accent);
+  transform: translateX(4px);
+}
+
+.contact__method-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  border-radius: var(--radius-lg);
+  color: var(--color-white);
+  flex-shrink: 0;
+}
+
+.contact__method-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.contact__method-content h4 {
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primary-dark);
+  margin-bottom: var(--space-1);
+}
+
+.contact__method-content p {
+  font-size: var(--text-sm);
+  color: var(--color-gray-100);
+}
+
+.contact__method-content a {
+  color: var(--color-primary);
+  font-weight: var(--font-weight-medium);
+  transition: color var(--transition-fast);
+}
+
+.contact__method-content a:hover {
+  color: var(--color-accent);
+}
+
+/* Formulario */
+.contact__form {
+  background: var(--color-white);
+}
+
+.form-row {
+  display: grid;
+  gap: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .form-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.form-submit {
+  margin-top: var(--space-2);
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .form-submit {
+    width: auto;
+    min-width: 200px;
+  }
+}
+
+/* ---------- SECCIONES CON FONDO OSCURO ---------- */
+.section-dark {
+  background: var(--color-primary-dark);
+  color: var(--color-white);
+}
+
+.section-dark .section-header__title {
+  color: var(--color-white);
+}
+
+.section-dark .section-header__desc {
+  color: var(--color-gray-300);
+}
+
+.section-dark .section-header__tag {
+  background: rgba(200, 169, 81, 0.2);
+  color: var(--color-accent-light);
+}
+
+.section-dark .service-card {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.section-dark .service-card:hover {
+  border-color: var(--color-accent);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.section-dark .service-card__title {
+  color: var(--color-white);
+}
+
+.section-dark .service-card__desc,
+.section-dark .service-card__benefit {
+  color: var(--color-gray-300);
+}
+
+.section-dark .service-card__link {
+  color: var(--color-accent-light);
+}
+
+.section-dark .service-card__link:hover {
+  color: var(--color-accent);
+}
+
+.section-dark .process-step__title {
+  color: var(--color-white);
+}
+
+.section-dark .process-step__desc {
+  color: var(--color-gray-300);
+}
+
+.section-dark .contact__info {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.section-dark .contact__title {
+  color: var(--color-white);
+}
+
+.section-dark .contact__desc {
+  color: var(--color-gray-300);
+}
+
+.section-dark .contact__method {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.section-dark .contact__method:hover {
+  border-color: var(--color-accent);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.section-dark .contact__method-content h4 {
+  color: var(--color-white);
+}
+
+.section-dark .contact__method-content p {
+  color: var(--color-gray-300);
+}
+
+.section-dark .form-input {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: var(--color-white);
+}
+
+.section-dark .form-input:focus,
+.section-dark .form-input:not(:placeholder-shown) {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(200, 169, 81, 0.15);
+}
+
+.section-dark .form-input:focus + .form-label,
+.section-dark .form-input:not(:placeholder-shown) + .form-label {
+  color: var(--color-accent);
+  background: var(--color-primary-dark);
+}
+
+.section-dark .form-input::placeholder {
+  color: var(--color-gray-300);
+}
+
+/* ---------- ANIMACIONES ESPECÍFICAS POR SECCIÓN ---------- */
+/* Servicios - entrada escalonada */
+.services .service-card {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.services .service-card.animate-in {
+  animation: slideUp var(--transition-slow) ease-out forwards;
+}
+
+.services .service-card:nth-child(1).animate-in { animation-delay: 100ms; }
+.services .service-card:nth-child(2).animate-in { animation-delay: 200ms; }
+.services .service-card:nth-child(3).animate-in { animation-delay: 300ms; }
+.services .service-card:nth-child(4).animate-in { animation-delay: 400ms; }
+
+/* Portafolio - entrada escalonada */
+.portfolio .portfolio-card {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.portfolio .portfolio-card.animate-in {
+  animation: fadeInScale var(--transition-spring) ease-out forwards;
+}
+
+.portfolio .portfolio-card:nth-child(1).animate-in { animation-delay: 100ms; }
+.portfolio .portfolio-card:nth-child(2).animate-in { animation-delay: 200ms; }
+.portfolio .portfolio-card:nth-child(3).animate-in { animation-delay: 300ms; }
+.portfolio .portfolio-card:nth-child(4).animate-in { animation-delay: 400ms; }
+.portfolio .portfolio-card:nth-child(5).animate-in { animation-delay: 500ms; }
+.portfolio .portfolio-card:nth-child(6).animate-in { animation-delay: 600ms; }
+
+/* Proceso - entrada escalonada */
+.process .process-step {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.process .process-step.animate-in {
+  animation: slideUp var(--transition-slow) ease-out forwards;
+}
+
+.process .process-step:nth-child(1).animate-in { animation-delay: 100ms; }
+.process .process-step:nth-child(2).animate-in { animation-delay: 200ms; }
+.process .process-step:nth-child(3).animate-in { animation-delay: 300ms; }
+.process .process-step:nth-child(4).animate-in { animation-delay: 400ms; }
+
+/* Contacto */
+.contact .contact__info,
+.contact .contact__form {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.contact .contact__info.animate-in,
+.contact .contact__form.animate-in {
+  animation: slideUp var(--transition-slow) ease-out forwards;
+}
+
+.contact .contact__info.animate-in { animation-delay: 100ms; }
+.contact .contact__form.animate-in { animation-delay: 200ms; }

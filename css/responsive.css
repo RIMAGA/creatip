@@ -1,0 +1,428 @@
+/* ========================================
+   CREATIP - Responsive Breakpoints
+   Mobile First Approach
+   ======================================== */
+
+/* ---------- BASE (Mobile) ---------- */
+/* Todos los estilos base ya están en los otros archivos */
+/* Este archivo solo contiene sobrescrituras para breakpoints superiores */
+
+/* ---------- SMALL PHONES (≤ 375px) ---------- */
+@media (max-width: 375px) {
+  :root {
+    --container-padding: var(--space-4);
+    --header-height: 64px;
+  }
+
+  .hero__title {
+    font-size: clamp(2rem, 1.5rem + 5vw, 2.5rem);
+  }
+
+  .hero__subtitle {
+    font-size: var(--text-base);
+  }
+
+  .section-header__title {
+    font-size: var(--text-2xl);
+  }
+
+  .btn-lg {
+    padding: var(--space-3) var(--space-6);
+    font-size: var(--text-sm);
+  }
+
+  .service-card {
+    padding: var(--space-6);
+  }
+
+  .process-step__number {
+    width: 60px;
+    height: 60px;
+    font-size: var(--text-2xl);
+  }
+}
+
+/* ---------- MOBILE LARGE (≥ 480px) ---------- */
+@media (min-width: 480px) {
+  .hero__actions {
+    justify-content: flex-start;
+  }
+
+  .filter-btn {
+    padding: var(--space-2) var(--space-6);
+  }
+
+  .contact__method {
+    flex-direction: row;
+  }
+}
+
+/* ---------- TABLET (≥ 768px) ---------- */
+@media (min-width: 768px) {
+  :root {
+    --container-padding: var(--space-8);
+  }
+
+  .section {
+    padding: var(--space-14) 0;
+  }
+
+  .section-lg {
+    padding: var(--space-18) 0;
+  }
+
+  /* Header */
+  .nav__menu {
+    position: static;
+    flex-direction: row;
+    background: none;
+    padding: 0;
+    gap: var(--space-8);
+    border: none;
+    box-shadow: none;
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .nav__toggle {
+    display: none;
+  }
+
+  .nav__link {
+    padding: 0;
+  }
+
+  .nav__cta {
+    margin-left: var(--space-4);
+  }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh;
+    padding-top: var(--header-height);
+  }
+
+  .hero__content {
+    max-width: 720px;
+  }
+
+  .hero__title {
+    font-size: var(--text-4xl);
+  }
+
+  .hero__subtitle {
+    font-size: var(--text-xl);
+  }
+
+  /* Servicios */
+  .services__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Portafolio */
+  .portfolio__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .portfolio-filter {
+    gap: var(--space-4);
+  }
+
+  /* Proceso */
+  .process-steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Contacto */
+  .contact__grid {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Footer */
+  .footer__grid {
+    grid-template-columns: repeat(2, 1fr);
+    text-align: left;
+  }
+
+  .footer__brand {
+    grid-column: span 2;
+    max-width: none;
+  }
+
+  .footer__social {
+    justify-content: flex-start;
+  }
+
+  .footer__bottom {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+}
+
+/* ---------- TABLET LARGE (≥ 900px) ---------- */
+@media (min-width: 900px) {
+  .hero__title {
+    font-size: clamp(3rem, 2rem + 4vw, 4rem);
+  }
+}
+
+/* ---------- DESKTOP (≥ 1024px) ---------- */
+@media (min-width: 1024px) {
+  :root {
+    --container-padding: var(--space-6);
+  }
+
+  .section {
+    padding: var(--space-16) 0;
+  }
+
+  .section-lg {
+    padding: var(--space-20) 0;
+  }
+
+  /* Hero */
+  .hero__title {
+    font-size: var(--text-4xl);
+  }
+
+  /* Servicios - 2 columnas (ya definido) */
+
+  /* Portafolio - 3 columnas */
+  .portfolio__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Proceso - 4 columnas */
+  .process-steps {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  /* Footer - 4 columnas */
+  .footer__grid {
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  }
+
+  .footer__brand {
+    grid-column: auto;
+  }
+}
+
+/* ---------- DESKTOP LARGE (≥ 1280px) ---------- */
+@media (min-width: 1280px) {
+  :root {
+    --container-padding: var(--space-8);
+  }
+
+  .hero__title {
+    font-size: var(--text-4xl);
+  }
+
+  .section-header__title {
+    font-size: var(--text-3xl);
+  }
+
+  .cta__title {
+    font-size: var(--text-3xl);
+  }
+
+  .service-card {
+    padding: var(--space-10);
+  }
+
+  .process-step {
+    padding: var(--space-8) var(--space-6);
+  }
+}
+
+/* ---------- ULTRA WIDE (≥ 1536px) ---------- */
+@media (min-width: 1536px) {
+  :root {
+    --container-max: 1400px;
+  }
+
+  .hero__title {
+    font-size: clamp(4rem, 3rem + 2vw, 5rem);
+  }
+}
+
+/* ---------- LANDSCAPE MOBILE ---------- */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero {
+    min-height: auto;
+    padding: calc(var(--header-height) + var(--space-8)) 0 var(--space-8);
+  }
+
+  .hero__scroll {
+    display: none;
+  }
+
+  .hero__badge {
+    margin-bottom: var(--space-4);
+  }
+
+  .hero__title {
+    margin-bottom: var(--space-4);
+  }
+
+  .hero__subtitle {
+    margin-bottom: var(--space-6);
+  }
+
+  .section {
+    padding: var(--space-8) 0;
+  }
+}
+
+/* ---------- HIGH DPI / RETINA ---------- */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  /* Las imágenes se sirven via srcset en HTML */
+  /* Aquí solo ajustes finos si necesarios */
+  .hero__bg-image {
+    image-rendering: -webkit-optimize-contrast;
+  }
+}
+
+/* ---------- PRINT ---------- */
+@media print {
+  .header,
+  .hero__scroll,
+  .btn,
+  .filter-btn,
+  .nav__toggle,
+  .toast-container,
+  .footer__back-top,
+  .contact__form {
+    display: none !important;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 0;
+    page-break-after: avoid;
+  }
+
+  .section {
+    padding: var(--space-4) 0;
+    page-break-inside: avoid;
+  }
+
+  .service-card,
+  .portfolio-card,
+  .process-step,
+  .contact__info {
+    break-inside: avoid;
+    box-shadow: none;
+    border: 1px solid #ccc;
+  }
+
+  a {
+    text-decoration: none;
+    color: #000 !important;
+  }
+
+  .hero__bg-overlay {
+    display: none;
+  }
+
+  .hero__bg-image {
+    opacity: 0.1;
+  }
+}
+
+/* ---------- DARK MODE SUPPORT (si se implementa) ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not(.light-mode) {
+    /* Las variables ya están en variables.css */
+    /* Solo ajustes de componentes específicos si necesarios */
+  }
+
+  .header:not(.dark) {
+    background: rgba(10, 15, 26, 0.9);
+    border-bottom-color: var(--color-gray-800);
+  }
+
+  .nav__menu.active {
+    background: var(--color-primary-dark);
+  }
+
+  .service-card {
+    background: rgba(255, 255, 255, 0.03);
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .form-input {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.1);
+    color: var(--color-white);
+  }
+
+  .form-input:focus + .form-label,
+  .form-input:not(:placeholder-shown) + .form-label {
+    background: var(--color-primary-dark);
+  }
+}
+
+/* ---------- FORCED COLORS MODE (Windows High Contrast) ---------- */
+@media (forced-colors: active) {
+  :root {
+    --color-accent: CanvasText;
+    --color-primary: CanvasText;
+    --color-primary-dark: CanvasText;
+    --color-white: Canvas;
+    --color-bg-light: Canvas;
+    --color-gray-200: CanvasText;
+  }
+
+  .btn-primary,
+  .btn-accent {
+    border: 2px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .btn-primary:hover,
+  .btn-accent:hover {
+    background: CanvasText;
+    color: Canvas;
+  }
+
+  .service-card,
+  .portfolio-card,
+  .contact__method,
+  .form-input {
+    border: 1px solid CanvasText;
+  }
+
+  .filter-btn.active {
+    background: CanvasText;
+    color: Canvas;
+  }
+}
+
+/* ---------- ZOOM / TEXT SIZE ADJUSTMENTS ---------- */
+@media (max-width: 767px) {
+  /* Ajustes para cuando el usuario aumenta el tamaño de fuente del navegador */
+  html[style*="font-size: 150%"] .hero__title,
+  html[style*="font-size: 175%"] .hero__title,
+  html[style*="font-size: 200%"] .hero__title {
+    font-size: var(--text-3xl);
+  }
+
+  html[style*="font-size: 150%"] .section-header__title,
+  html[style*="font-size: 175%"] .section-header__title,
+  html[style*="font-size: 200%"] .section-header__title {
+    font-size: var(--text-2xl);
+  }
+}
+
+/* ---------- CONTAINER QUERIES (futuro, soporte progresivo) ---------- */
+/* @container (min-width: 600px) {
+  .card-container .service-card { ... }
+} */

@@ -1,0 +1,456 @@
+/* ========================================
+   CREATIP - Animaciones y Keyframes
+   ======================================== */
+
+/* ---------- KEYFRAMES BASE ---------- */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes scaleOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+@keyframes rotateIn {
+  from {
+    opacity: 0;
+    transform: rotate(-10deg) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(3deg); }
+  75% { transform: rotate(-3deg); }
+}
+
+@keyframes borderGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(200, 169, 81, 0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(200, 169, 81, 0); }
+}
+
+/* ---------- ANIMACIONES DE ENTRADA (Hero) ---------- */
+.hero-reveal .hero__badge {
+  animation: slideUp var(--transition-slow) ease-out;
+}
+
+.hero-reveal .hero__title {
+  animation: slideUp var(--transition-slow) ease-out 200ms both;
+}
+
+.hero-reveal .hero__subtitle {
+  animation: slideUp var(--transition-slow) ease-out 350ms both;
+}
+
+.hero-reveal .hero__actions {
+  animation: slideUp var(--transition-slow) ease-out 500ms both;
+}
+
+.hero-reveal .hero__scroll {
+  animation: fadeIn var(--transition-slow) ease-out 1000ms both;
+}
+
+/* ---------- ANIMACIONES ON SCROLL (IntersectionObserver) ---------- */
+.reveal-element {
+  opacity: 0;
+  transition: opacity var(--transition-slow), transform var(--transition-slow);
+}
+
+.reveal-element.is-visible {
+  opacity: 1;
+}
+
+.reveal-up {
+  transform: translateY(40px);
+}
+
+.reveal-up.is-visible {
+  transform: translateY(0);
+}
+
+.reveal-down {
+  transform: translateY(-40px);
+}
+
+.reveal-down.is-visible {
+  transform: translateY(0);
+}
+
+.reveal-left {
+  transform: translateX(-40px);
+}
+
+.reveal-left.is-visible {
+  transform: translateX(0);
+}
+
+.reveal-right {
+  transform: translateX(40px);
+}
+
+.reveal-right.is-visible {
+  transform: translateX(0);
+}
+
+.reveal-scale {
+  transform: scale(0.95);
+}
+
+.reveal-scale.is-visible {
+  transform: scale(1);
+}
+
+.reveal-rotate {
+  transform: rotate(-5deg) scale(0.95);
+}
+
+.reveal-rotate.is-visible {
+  transform: rotate(0) scale(1);
+}
+
+/* Stagger para grids */
+.stagger-container > * {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity var(--transition-slow), transform var(--transition-slow);
+}
+
+.stagger-container.is-visible > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.stagger-container.is-visible > *:nth-child(1) { transition-delay: 50ms; }
+.stagger-container.is-visible > *:nth-child(2) { transition-delay: 100ms; }
+.stagger-container.is-visible > *:nth-child(3) { transition-delay: 150ms; }
+.stagger-container.is-visible > *:nth-child(4) { transition-delay: 200ms; }
+.stagger-container.is-visible > *:nth-child(5) { transition-delay: 250ms; }
+.stagger-container.is-visible > *:nth-child(6) { transition-delay: 300ms; }
+.stagger-container.is-visible > *:nth-child(7) { transition-delay: 350ms; }
+.stagger-container.is-visible > *:nth-child(8) { transition-delay: 400ms; }
+
+/* ---------- HOVER ANIMATIONS ---------- */
+/* Lift effect */
+.hover-lift {
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.hover-lift:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-xl);
+}
+
+/* Glow effect */
+.hover-glow {
+  transition: box-shadow var(--transition-base);
+}
+
+.hover-glow:hover {
+  box-shadow: var(--shadow-accent);
+}
+
+/* Scale effect */
+.hover-scale {
+  transition: transform var(--transition-fast);
+}
+
+.hover-scale:hover {
+  transform: scale(1.02);
+}
+
+.hover-scale:active {
+  transform: scale(0.98);
+}
+
+/* Shimmer effect para botones */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  animation: shimmer 2s infinite;
+}
+
+/* ---------- LOADING STATES ---------- */
+.skeleton {
+  background: linear-gradient(90deg, var(--color-gray-50) 25%, var(--color-gray-100) 50%, var(--color-gray-50) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-md);
+}
+
+.skeleton-text {
+  height: 1rem;
+  margin-bottom: var(--space-2);
+  border-radius: var(--radius-sm);
+}
+
+.skeleton-title {
+  height: 2rem;
+  width: 60%;
+  margin-bottom: var(--space-4);
+  border-radius: var(--radius-sm);
+}
+
+.skeleton-image {
+  aspect-ratio: 4/3;
+  border-radius: var(--radius-xl);
+}
+
+.skeleton-button {
+  height: 48px;
+  width: 160px;
+  border-radius: var(--radius-full);
+}
+
+/* Spinner */
+.spinner {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--color-gray-200);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.spinner-accent {
+  border-top-color: var(--color-accent);
+}
+
+.spinner-white {
+  border-color: rgba(255,255,255,0.3);
+  border-top-color: var(--color-white);
+}
+
+.spinner-sm {
+  width: 16px;
+  height: 16px;
+  border-width: 1.5px;
+}
+
+.spinner-lg {
+  width: 40px;
+  height: 40px;
+  border-width: 3px;
+}
+
+/* ---------- TRANSICIONES DE PÁGINA (para futuras páginas) ---------- */
+.page-transition {
+  position: fixed;
+  inset: 0;
+  background: var(--color-primary);
+  z-index: 9999;
+  transform: translateY(-100%);
+  transition: transform var(--transition-slow) cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.page-transition.active {
+  transform: translateY(0);
+}
+
+.page-transition.exit {
+  transform: translateY(100%);
+}
+
+/* ---------- MICRO-INTERACCIONES ---------- */
+/* Ripple effect */
+.ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: width 0.4s, height 0.4s, opacity 0.4s;
+}
+
+.ripple:active::after {
+  width: 300px;
+  height: 300px;
+  opacity: 1;
+  transition: 0s;
+}
+
+/* Focus ring animado */
+.focus-ring:focus-visible {
+  animation: borderGlow 2s infinite;
+}
+
+/* ---------- REDUCED MOTION OVERRIDES ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .reveal-element,
+  .reveal-up,
+  .reveal-down,
+  .reveal-left,
+  .reveal-right,
+  .reveal-scale,
+  .reveal-rotate,
+  .stagger-container > *,
+  .skeleton,
+  .spinner,
+  .hero-reveal .hero__badge,
+  .hero-reveal .hero__title,
+  .hero-reveal .hero__subtitle,
+  .hero-reveal .hero__actions,
+  .hero-reveal .hero__scroll,
+  .services .service-card,
+  .portfolio .portfolio-card,
+  .process .process-step,
+  .contact .contact__info,
+  .contact .contact__form {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .hover-lift:hover,
+  .hover-scale:hover,
+  .hover-glow:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .btn-shimmer::before {
+    animation: none;
+  }
+
+  .page-transition {
+    display: none;
+  }
+}
+
+/* ---------- PRINT STYLES ---------- */
+@media print {
+  .hero__scroll,
+  .btn,
+  .filter-btn,
+  .nav__toggle,
+  .toast-container,
+  .footer__back-top {
+    display: none !important;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: var(--space-8) 0;
+  }
+
+  .section {
+    padding: var(--space-6) 0;
+  }
+
+  .reveal-element {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
