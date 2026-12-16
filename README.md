@@ -1,2 +1,2 @@
-# creatip
-Sitio Web BETA
+# CreaTip
+Desarrollo de sitio beta
